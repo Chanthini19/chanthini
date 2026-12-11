@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  --bg-page: #ffffff;
+  --bg-mint: #e8fbd4;
+  --bg-mint-subtle: #f3fde8;
+  --bg-card: #f4f6f3;
+  --bg-card-elevated: #ffffff;
+  --bg-badge-dark: #151815;
+  --ink-badge-dark: #ffffff;
+
+  --accent: #8fed47;
+  --accent-strong: #7ee233;
+  --accent-ink: #0b1306;
+
+  --ink-primary: #111827;
+  --ink-secondary: #434c59;
+  --ink-muted: #647067;
+
+  --cta-bg: #111211;
+  --cta-ink: #ffffff;
+  --cta-hover: #252825;
+
+  --border-subtle: #d5ebc0;
+  --border-card: #e5e8e3;
+
+  --radius-card: 1.25rem;
+  --radius-tile: 1rem;
+  --radius-pill: 9999px;
+
+  --shadow-soft: 0 10px 30px -12px rgba(17, 24, 39, 0.08);
+  --shadow-card: 0 14px 34px -16px rgba(17, 24, 39, 0.12);
+}
+
+[data-theme="dark"] {
+  --bg-page: #0a0f0b;
+  --bg-mint: #131f16;
+  --bg-mint-subtle: #0f1912;
+  --bg-card: #162119;
+  --bg-card-elevated: #1a271d;
+  --bg-badge-dark: #060907;
+  --ink-badge-dark: #f3f7f2;
+
+  --accent: #91ef4a;
+  --accent-strong: #a5f668;
+  --accent-ink: #0a1206;
+
+  --ink-primary: #f2f7f2;
+  --ink-secondary: #bcc8bd;
+  --ink-muted: #8ea091;
+
+  --cta-bg: #91ef4a;
+  --cta-ink: #0a1206;
+  --cta-hover: #a5f668;
+
+  --border-subtle: #243628;
+  --border-card: #253428;
+
+  --shadow-soft: 0 12px 32px -14px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 18px 40px -18px rgba(0, 0, 0, 0.65);
+}
+
+@theme inline {
+  --color-background: var(--bg-page);
+  --color-foreground: var(--ink-primary);
+  --font-sans: var(--font-sans-local), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-local), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-sans-local), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Focus rings for keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+/* Subtle scroll reveal animation */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
